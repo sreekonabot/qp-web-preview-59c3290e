@@ -1,10 +1,10 @@
 /* Quiz Platform web service worker. OWNER: SuiteIntellect.
- * scripts/postbuild.mjs stamps ca7ff03ba4 with a content hash and writes
+ * scripts/postbuild.mjs stamps 044e1ae314 with a content hash and writes
  * precache.json ({build, files}: the app shell; the seven packs are bundled into it).
  * App shell and navigations: network first, cache fallback (a new deploy shows at once).
  * Hashed assets, icons, fonts: cache first. Old qpweb-* caches are dropped on activate.
  * History, My Pack and templates live in localStorage, never in these caches. */
-const VERSION = "ca7ff03ba4";
+const VERSION = "044e1ae314";
 const SHELL = `qpweb-shell-${VERSION}`;
 
 self.addEventListener("install", (event) => {
