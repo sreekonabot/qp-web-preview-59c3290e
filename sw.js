@@ -1,10 +1,10 @@
 /* Quiz Platform web service worker. OWNER: SuiteIntellect.
- * scripts/postbuild.mjs stamps 044e1ae314 with a content hash and writes
+ * scripts/postbuild.mjs stamps 65dc939acd with a content hash and writes
  * precache.json ({build, files}: the app shell; the seven packs are bundled into it).
  * App shell and navigations: network first, cache fallback (a new deploy shows at once).
  * Hashed assets, icons, fonts: cache first. Old qpweb-* caches are dropped on activate.
  * History, My Pack and templates live in localStorage, never in these caches. */
-const VERSION = "044e1ae314";
+const VERSION = "65dc939acd";
 const SHELL = `qpweb-shell-${VERSION}`;
 
 self.addEventListener("install", (event) => {
@@ -35,7 +35,7 @@ async function networkFirst(req, fallbackUrl) {
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch {
-    return (await cache.match(req, { ignoreSearch: true }))
+    return (await cache.match(req, { ignoreSearch: true, ignoreVary: true }))
       || (fallbackUrl && (await cache.match(fallbackUrl)))
       || Response.error();
   }
@@ -43,7 +43,7 @@ async function networkFirst(req, fallbackUrl) {
 
 async function cacheFirst(req, name) {
   const cache = await caches.open(name);
-  const hit = await cache.match(req, { ignoreSearch: true });
+  const hit = await cache.match(req, { ignoreSearch: true, ignoreVary: true });
   if (hit) return hit;
   const res = await fetch(req);
   if (res.ok) cache.put(req, res.clone());
