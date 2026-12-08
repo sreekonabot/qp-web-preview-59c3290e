@@ -1,0 +1,23 @@
+{
+ "build": "ca7ff03ba4",
+ "files": [
+  "./",
+  "assets/index-CN3E4N1H.js",
+  "assets/index-uHFStD4D.css",
+  "fonts/Figtree.ttf",
+  "fonts/Fraunces.ttf",
+  "fonts/Fredoka.ttf",
+  "fonts/GeistMono.ttf",
+  "fonts/OFL-figtree.txt",
+  "fonts/OFL-fraunces.txt",
+  "fonts/OFL-fredoka.txt",
+  "fonts/OFL-geistmono.txt",
+  "icons/icon-144.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/icon.svg",
+  "manifest.webmanifest"
+ ]
+}
